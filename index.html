@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ec">
+<title>Agenda de proyectos</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="bar"><div class="wrap top"><span class="brand"><span aria-hidden="true">◈</span> Mi agenda</span><div class="actions">
+<button id="export" class="secondary">Exportar respaldo</button>
+<button id="import" class="secondary">Importar respaldo</button>
+<input id="backup" type="file" accept=".json,application/json" hidden>
+</div></div></header>
+<main class="wrap">
+<section class="hero">
+<div><h1>Agenda de<br>proyectos<span>.</span></h1><p>Guarda tus ideas y deja claro qué hacer cuando las retomes.</p></div>
+<button id="new" class="primary">＋ Nuevo proyecto</button>
+</section>
+<p id="notice" role="status"></p>
+<section class="board" aria-labelledby="heading">
+<div class="toolbar"><h2 id="heading">Mis proyectos <span id="count"></span></h2>
+<div class="actions">
+<input id="search" type="search" placeholder="Buscar proyectos" aria-label="Buscar proyectos">
+<select id="filter" aria-label="Filtrar por estado">
+<option value="">Todos los estados</option><option>Activo</option><option>En pausa</option><option>Terminado</option>
+</select>
+</div></div>
+<div id="projects" class="grid"></div>
+<div id="empty" class="empty" hidden></div>
+</section>
+<footer>Tus cambios se guardan en este navegador.</footer>
+</main>
+<dialog id="editor" aria-labelledby="editor-title">
+<form id="project-form">
+<div class="dialog-head"><h2 id="editor-title">Proyecto</h2><button type="button" id="close" class="secondary" aria-label="Cerrar">✕</button></div>
+<label>Nombre<input name="title" required maxlength="150" autofocus></label>
+<label>Objetivo<textarea name="goal" rows="2"></textarea></label>
+<label>Próximo paso<input name="next" placeholder="¿Qué harás al retomarlo?"></label>
+<div class="split">
+<label>Estado<select name="status"><option>Activo</option><option>En pausa</option><option>Terminado</option></select></label>
+<label>Fecha de revisión<input name="review" type="date"></label>
+</div>
+<fieldset><legend>Tareas</legend><div id="tasks"></div>
+<div class="actions"><input id="task-input" placeholder="Escribe una tarea" aria-label="Nueva tarea"><button type="button" id="add-task" class="secondary">Agregar tarea</button></div>
+</fieldset>
+<label>Notas<textarea name="notes" rows="3"></textarea></label>
+<label>Enlaces <small>Una URL por línea</small><textarea name="links" rows="2" placeholder="https://…"></textarea></label>
+<div id="links"></div>
+<p id="editor-error" role="alert"></p>
+<div class="dialog-foot"><button type="button" id="remove" class="danger">Eliminar proyecto</button><button class="primary">Guardar proyecto</button></div>
+</form>
+</dialog>
+</body>
+</html>
